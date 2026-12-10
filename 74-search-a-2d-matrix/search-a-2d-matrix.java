@@ -1,20 +1,22 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        int m = matrix.length;
-        int n = matrix[0].length;
-        int lo = 0;
-        int hi = m * n - 1;
+        int totalrow = matrix.length;
+        int totalcolumn = matrix[0].length;
+        int st= 0;
+        int n = totalrow * totalcolumn;
+        int end = n - 1;
 
-        while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
-            int value = matrix[mid / n][mid % n];
+        while (st <= end) {
+            int mid = st + (end - st) / 2;
+            int rowindex =mid / totalcolumn;
+            int columnindex=mid % totalcolumn;
 
-            if (value == target) {
+            if (matrix[rowindex][columnindex] == target ) {
                 return true;
-            } else if (value < target) {
-                lo = mid + 1;
+            } else if ( matrix[rowindex][columnindex] < target) {
+                st = mid + 1;
             } else {
-                hi = mid - 1;
+                 end= mid - 1;
             }
         }
 
